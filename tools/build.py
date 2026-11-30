@@ -565,7 +565,7 @@ PRODUCTS = [
         "cbcbank",
         "CBC BANKING",
         "Desktop banking system with account management, transactions, and secure banking operations.",
-        ["Java", "JavaFX", "MySQL"],
+        ["Java", "Swing", "MySQL"],
         "View on GitHub",
         "#ef4444",
     ),
