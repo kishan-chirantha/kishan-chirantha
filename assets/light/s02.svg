@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 52" width="1200" height="52">
+  <rect x="2" y="12" width="42" height="26" rx="7" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="23" y="29" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#2563EB">02</text>
+  <text x="58" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.4" fill="#09090B">Featured projects</text>
+  <line x1="336" y1="26" x2="1198" y2="26" stroke="#E4E4E7" stroke-width="1.2"/>
+</svg>
