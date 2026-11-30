@@ -1,143 +1,80 @@
-<div align="center">
-
-  <img src="https://github.com/7oSkaaa/7oSkaaa/blob/main/Images/about_me.gif?raw=true" width="85" alt="Developer animation" />
-
-  # KISHAN CHIRANTHA
-
-  **Full-Stack Developer | Software Engineering Undergraduate**
-
-  Building practical software solutions with clean code, thoughtful architecture, and modern technologies.
-
-  <br/>
-
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=17&duration=3000&pause=1000&color=36BCF7&center=true&vCenter=true&width=460&lines=Building+Web+%26+Mobile+Applications;Java+%7C+Spring+Boot+%7C+React+Native;Learning+and+Growing+as+a+Developer" alt="Developer typing animation" />
-
-<br/><br/>
-  
-<img src="https://komarev.com/ghpvc/?username=kishan-chirantha&label=PROFILE+VIEWS&color=2563eb&style=flat-square" alt="Profile views" />
-
-</div>
-
----
-
-## About
-
-I'm a Software Engineering undergraduate focused on building practical, maintainable, and scalable software applications.
-
-My development experience includes backend engineering, enterprise Java applications, RESTful API development, database management, and native Android application development.
-
-I enjoy understanding how systems work internally, designing efficient application architectures, and solving real-world engineering problems.
-
-- Currently developing full-stack and enterprise applications.
-- Interested in backend engineering and software architecture.
-- Exploring scalable systems and modern application development.
-- Continuously improving through practical software engineering projects.
-
----
-
-## Technical Expertise
+<a href="https://www.linkedin.com/in/kishan-chirantha-9b03502a5">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/dark/hero.svg">
+    <img src="assets/light/hero.svg" width="100%" alt="Kishan Chirantha — Full-Stack Developer & Software Engineering Undergraduate">
+  </picture>
+</a>
 
 <p align="center">
-  <kbd>
-    <kbd>Languages</kbd>
-    <br><br>
-    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" title="Java"/>
-    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" title="JavaScript"/>
-    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" title="HTML5"/>
-    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" title="CSS3"/>
-  </kbd>
+  <a href="https://www.linkedin.com/in/kishan-chirantha-9b03502a5"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/l-linkedin.svg"><img src="assets/light/l-linkedin.svg" height="34" alt="LinkedIn"></picture></a>
+  <a href="mailto:kishanchirantha01@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/l-email.svg"><img src="assets/light/l-email.svg" height="34" alt="Email"></picture></a>
+  <a href="https://github.com/kishan-chirantha"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/l-github.svg"><img src="assets/light/l-github.svg" height="34" alt="GitHub"></picture></a>
+  <a href="https://web.facebook.com/kishan.echirantha.7"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/l-facebook.svg"><img src="assets/light/l-facebook.svg" height="34" alt="Facebook"></picture></a>
+  <a href="https://www.instagram.com/jukrishan_"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/l-instagram.svg"><img src="assets/light/l-instagram.svg" height="34" alt="Instagram"></picture></a>
+</p>
 
-  <kbd>
-    <kbd>Backend & Frameworks</kbd>
-    <br><br>
-    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" title="Spring Boot"/>
-    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/hibernate/hibernate-original.svg" title="Hibernate"/>
-    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg" title="Jakarta EE"/>
-  </kbd>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/now.svg">
+  <img src="assets/light/now.svg" width="100%" alt="Now: Developing full-stack and enterprise Java applications. Exploring scalable architectures.">
+</picture>
+<br><br>
 
-  <kbd>
-    <kbd>Frontend & Mobile</kbd>
-    <br><br>
-    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" title="React"/>
-    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" title="React Native"/>
-    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" title="Android"/>
-  </kbd>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/s01.svg">
+  <img src="assets/light/s01.svg" width="100%" alt="What I build">
+</picture>
 
-  <kbd>
-    <kbd>Database & Cloud</kbd>
-    <br><br>
-    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" title="MySQL"/>
-    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-original.svg" title="Firebase"/>
-     <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" title="sqlite"/>
-  </kbd>
-
-  <kbd>
-    <kbd>Tools & Platforms</kbd>
-    <br><br>
-    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" title="Git"/>
-    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" title="GitHub"/>
-    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/maven/maven-original.svg" title="Maven"/>
-    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/intellij/intellij-original.svg" title="IntelliJ IDEA"/>
-    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" title="Postman"/>
-  </kbd>
+<p align="center">
+  <a href="https://github.com/kishan-chirantha"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/sv-backend.svg"><img src="assets/light/sv-backend.svg" width="32%" alt="Backend & Enterprise Java"></picture></a>
+  <a href="https://github.com/kishan-chirantha"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/sv-fullstack.svg"><img src="assets/light/sv-fullstack.svg" width="32%" alt="Full-Stack Web Apps"></picture></a>
+  <a href="https://github.com/kishan-chirantha"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/sv-mobile.svg"><img src="assets/light/sv-mobile.svg" width="32%" alt="Mobile App Development"></picture></a>
 </p>
 
 <p align="center">
-  <img src="https://media.giphy.com/media/7j2hfyeVcDtf2/giphy.gif" width="42" alt="Coding animation"/>
+  <a href="https://github.com/kishan-chirantha"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/sv-database.svg"><img src="assets/light/sv-database.svg" width="32%" alt="Database Engineering"></picture></a>
+  <a href="https://github.com/kishan-chirantha"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/sv-realtime.svg"><img src="assets/light/sv-realtime.svg" width="32%" alt="Real-Time & WebSockets"></picture></a>
+  <a href="https://github.com/kishan-chirantha"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/sv-arch.svg"><img src="assets/light/sv-arch.svg" width="32%" alt="Software Architecture"></picture></a>
 </p>
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/s02.svg">
+  <img src="assets/light/s02.svg" width="100%" alt="Featured projects">
+</picture>
 
 <p align="center">
-  <sub>
-    Additional technologies: Jakarta EE, EJB, Servlets, JSP, WebSockets, JPA, Payara Server
-  </sub>
+  <a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-01.svg"><img src="assets/light/p-01.svg" width="32%" alt="Project 01"></picture></a>
+  <a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-02.svg"><img src="assets/light/p-02.svg" width="32%" alt="Project 02"></picture></a>
+  <a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-03.svg"><img src="assets/light/p-03.svg" width="32%" alt="Project 03"></picture></a>
 </p>
+<br>
 
-<br/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/s03.svg">
+  <img src="assets/light/s03.svg" width="100%" alt="Tools & stack I ship with">
+</picture>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/stack.svg">
+  <img src="assets/light/stack.svg" width="100%" alt="Java, Spring Boot, Hibernate, Jakarta EE, JavaScript, React, React Native, Android, MySQL, Firebase, SQLite, Git, Maven, IntelliJ IDEA, Postman">
+</picture>
+<br><br>
 
-## GitHub Overview
-
-<div align="center">
-<br/>
-  <img height="170" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=kishan-chirantha&theme=github_dark" alt="GitHub Stats" />
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <img height="170" src="https://streak-stats.demolab.com?user=kishan-chirantha&theme=dark&background=0D1117&border=30363D&stroke=30363D&ring=A3E635&fire=A3E635&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=A3E635&sideLabels=8B949E&dates=8B949E" alt="GitHub Streak" />
-
-  <br/><br/>
-
-  <img width="90%" src="./profile-3d-contrib/profile-customize.svg" alt="GitHub 3D Contribution Graph" />
-
-</div>
-
----
-
-## Connect With Me
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/s04.svg">
+  <img src="assets/light/s04.svg" width="100%" alt="Building in public">
+</picture>
 
 <div align="center">
-
-  <a href="https://www.linkedin.com/in/kishan-chirantha-9b03502a5">
-    <img src="https://img.shields.io/badge/LinkedIn-Professional%20Network-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  &nbsp;
-  <a href="mailto:kishanchirantha01@gmail.com">
-    <img src="https://img.shields.io/badge/Email-Contact%20Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-  </a>
-  &nbsp;
-  <a href="https://web.facebook.com/kishan.echirantha.7">
-    <img src="https://img.shields.io/badge/Facebook-Connect-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook" />
-  </a>
-  &nbsp;
-  <a href="https://www.instagram.com/jukrishan_">
-    <img src="https://img.shields.io/badge/Instagram-Follow-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" />
-  </a>
-
-<br/><br/>
-
-<sub>Building. Learning. Engineering.</sub>
-
-<br/><br/>
-
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=100&section=footer&color=0:0F172A,50:1D4ED8,100:38BDF8" alt="Decorative footer" />
-
+  <img width="100%" src="./profile-3d-contrib/profile-customize.svg" alt="GitHub 3D Contribution Graph" />
 </div>
+<br>
+
+<a href="mailto:kishanchirantha01@gmail.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/dark/cta.svg">
+    <img src="assets/light/cta.svg" width="100%" alt="Have a project or opportunity in mind? Let's build it together.">
+  </picture>
+</a>
+
+<!-- Graphics generated by tools/build.py -->
