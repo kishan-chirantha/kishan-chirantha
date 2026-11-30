@@ -15,7 +15,12 @@
 
 <p align="center">
 <a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-carelink.svg"><img src="assets/light/p-carelink.svg" width="32%" alt="CareLink Pharmacy"></picture></a>
-<a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/w-cbcbank.svg"><img src="assets/light/w-cbcbank.svg" width="32%" alt="CBC Banking System"></picture></a>
+<a href="https://github.com/kishan-chirantha?tab=repositories">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-cbcbank.svg">
+    <img src="assets/light/p-cbcbank.svg" width="32%" alt="CBC Banking System">
+  </picture>
+</a>
 <a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-liveena.svg"><img src="assets/light/p-liveena.svg" width="32%" alt="Liveena Super Mart POS"></picture></a>
 </p>
 <br>
