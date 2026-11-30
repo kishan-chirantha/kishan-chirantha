@@ -47,8 +47,24 @@ THEMES = {
     ),
 }
 
-FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
-FONT_MONO = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+FONT_GEIST = "Geist, Arial, sans-serif"
+FONT_GEIST_MONO = "GeistMono, ui-monospace, monospace"
+FONT_OXANIUM = "Oxanium, Geist, sans-serif"
+FONT_FALLBACK_SANS = "Arial, Helvetica, sans-serif"
+FONT_DIR = os.path.join(ROOT, "fonts")
+FONT_FILES = {"Geist": "Geist.ttf", "GeistMono": "GeistMono.ttf", "Oxanium": "Oxanium.ttf"}
+
+
+def embedded_font_css():
+    """Embed local TTFs into generated SVGs for self-contained font rendering."""
+    css = []
+    for family, filename in FONT_FILES.items():
+        path = os.path.join(FONT_DIR, filename)
+        if os.path.isfile(path):
+            with open(path, "rb") as f:
+                encoded = base64.b64encode(f.read()).decode("ascii")
+            css.append(f'@font-face{{font-family:"{family}";src:url(data:font/ttf;base64,{encoded}) format("truetype");font-weight:100 900;font-style:normal}}')
+    return "".join(css)
 
 
 def find_image(stem):
@@ -121,8 +137,8 @@ class Svg:
     def add(self, s):
         self.parts.append(s)
 
-    def text(self, x, y, s, size, fill, weight=500, mono=False, anchor="start", spacing=0, extra="", cls=""):
-        fam = FONT_MONO if mono else FONT_SANS
+    def text(self, x, y, s, size, fill, weight=500, mono=False, display=False, anchor="start", spacing=0, extra="", cls=""):
+        fam = FONT_OXANIUM if display else (FONT_GEIST_MONO if mono else FONT_GEIST)
         ls = f' letter-spacing="{spacing}"' if spacing else ""
         c = f' class="{cls}"' if cls else ""
         self.add(
@@ -135,7 +151,7 @@ class Svg:
         return (
             f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
             f'width="{self.w}" height="{self.h}" viewBox="0 0 {self.w} {self.h}">'
-            f'<defs>{style}{"".join(self.defs)}</defs>'
+            f'<defs>{style}{"".join(self.defs)}<style>{embedded_font_css()}</style></defs>'
             f'{"".join(self.parts)}</svg>'
         )
 
@@ -263,10 +279,8 @@ def hero():
         s.add("</g>")
 
     # Top bar
-    s.add(f'<rect x="48" y="40" width="48" height="48" rx="14" fill="{ORANGE}"/>')
-    s.text(72, 72, "KC", 22, "#ffffff", weight=800, anchor="middle")
-    s.text(112, 61, "KISHAN CHIRANTHA", 15, CREAM, weight=600, mono=True, spacing=3)
-    s.text(112, 82, "github.com/kishan-chirantha", 13, "#b9b3c9", weight=500, mono=True)
+    s.text(56, 61, "KISHAN CHIRANTHA", 15, CREAM, weight=600, mono=True, spacing=3)
+    s.text(56, 82, "github.com/kishan-chirantha", 13, "#b9b3c9", weight=500, mono=True)
 
     s.add('<g><rect x="928" y="44" width="304" height="40" rx="20" fill="#000" fill-opacity="0.38" stroke="#ffffff" stroke-opacity="0.16"/>')
     s.add('<circle cx="952" cy="64" r="5" fill="#25d366"/><circle class="pulse" cx="952" cy="64" r="5" fill="#25d366"/></g>')
@@ -276,9 +290,9 @@ def hero():
     s.add('<g class="up" style="animation-delay:.1s">')
     s.text(56, 158, "FULL-STACK + ENTERPRISE ENGINEERING", 15, ORANGE, weight=600, mono=True, spacing=3)
     s.add('</g><g class="up" style="animation-delay:.25s">')
-    s.text(52, 260, "Hi, I'm", 98, CREAM, weight=800, spacing=-3)
+    s.text(52, 260, "Hi, I'm", 98, CREAM, weight=800, display=True, spacing=-3)
     mx = 52 + text_width("Hi, I'm ", 98, spacing=-3)
-    s.text(mx, 260, "Kishan", 98, "url(#gName)", weight=800, spacing=-3)
+    s.text(mx, 260, "Kishan", 98, "url(#gName)", weight=800, display=True, spacing=-3)
     s.add("</g>")
 
     # Typewriter line
@@ -356,7 +370,7 @@ def section(t, num, label, title, note):
         f'<stop offset="1" stop-color="{ORANGE}" stop-opacity="0"/></linearGradient>'
     )
     s.text(4, 34, f"{num} / {label}", 15, ORANGE, weight=600, mono=True, spacing=3)
-    s.text(0, 86, title, 44, t["text"], weight=800, spacing=-1)
+    s.text(0, 86, title, 44, t["text"], weight=800, display=True, spacing=-1)
     s.text(W - 4, 86, note, 18, t["muted"], weight=400, anchor="end")
     s.add(f'<rect x="0" y="108" width="{W}" height="2" fill="url(#ln)"/>')
     return s
@@ -395,7 +409,7 @@ def product_card(t, slug, name, tagline, chips, url_label, accent):
     s.add("</g>")
     s.add(f'<rect x="0" y="309" width="{W}" height="1" fill="{t["line"]}"/>')
     s.add(f'<rect x="28" y="336" width="8" height="30" rx="4" fill="{accent}"/>')
-    s.text(48, 362, name, 30, t["text"], weight=800, spacing=0.5)
+    s.text(48, 362, name, 30, t["text"], weight=800, display=True, spacing=0.5)
     for j, ln in enumerate(wrap(tagline, 17, W - 56)[:3]):
         s.text(28, 398 + j * 25, ln, 17, t["muted"], weight=400)
     chip_row(s, t, 28, 470, chips)
@@ -413,7 +427,7 @@ def service_card(t, title, desc, icons, foot):
         s.add(f'<rect x="{x}" y="26" width="52" height="52" rx="14" fill="{t["tile"]}" stroke="{t["line"]}"/>')
         s.add(draw_icon(ic, x + 14, 40, 24, ORANGE))
         x += 62
-    s.text(26, 116, title, 22, t["text"], weight=700)
+    s.text(26, 116, title, 22, t["text"], weight=700, display=True)
     for j, ln in enumerate(wrap(desc, 16, W - 52)[:2]):
         s.text(26, 146 + j * 23, ln, 16, t["muted"], weight=400)
     s.add(f'<rect x="26" y="188" width="{W - 52}" height="1" fill="{t["line"]}"/>')
@@ -435,7 +449,7 @@ def work_card(t, slug, title, kind):
         draw_fallback_cover(s, title.upper(), W, 266, ORANGE)
     s.add("</g>")
     s.add(f'<rect x="0" y="266" width="{W}" height="1" fill="{t["line"]}"/>')
-    s.text(24, 306, title, 20, t["text"], weight=700)
+    s.text(24, 306, title, 20, t["text"], weight=700, display=True)
     s.text(W - 24, 306, kind, 12, t["muted"], weight=500, mono=True, anchor="end", spacing=1)
     return s
 
@@ -538,8 +552,8 @@ def cta():
         f'<rect width="{W}" height="{H}" fill="url(#ca)"/><rect width="{W}" height="{H}" fill="url(#cb)"/></g>'
     )
     s.text(64, 92, "HAVE A PROJECT OR ROLE IN MIND?", 16, ORANGE, weight=600, mono=True, spacing=3)
-    s.text(60, 168, "Let's build it", 72, CREAM, weight=800, spacing=-2)
-    s.text(60 + text_width("Let's build it ", 72, spacing=-2), 168, "together.", 72, "url(#cn)", weight=800, spacing=-2)
+    s.text(60, 168, "Let's build it", 72, CREAM, weight=800, display=True, spacing=-2)
+    s.text(60 + text_width("Let's build it ", 72, spacing=-2), 168, "together.", 72, "url(#cn)", weight=800, display=True, spacing=-2)
     s.text(64, 222, "Enterprise Java backends, full-stack web platforms, mobile apps, and POS systems.", 20, "#c9c3d8", weight=400)
     bx, by = 960, 196
     s.add(f'<g class="sh"><rect x="{bx}" y="{by}" width="256" height="60" rx="30" fill="{ORANGE}"/>')
@@ -554,20 +568,20 @@ def cta():
 
 PRODUCTS = [
     (
-        "carelink",
-        "CARELINK",
-        "M-commerce pharmacy delivery Android app with prescription uploads, live tracking, and chat.",
-        ["Java", "Spring Boot", "Android", "Firebase"],
-        "View on GitHub",
-        "#3b82f6",
-    ),
-    (
         "cbcbank",
         "CBC BANKING",
         "Desktop banking system with account management, transactions, and secure banking operations.",
         ["Java", "Swing", "MySQL"],
         "View on GitHub",
         "#ef4444",
+    ),
+    (
+        "carelink",
+        "CARELINK",
+        "M-commerce pharmacy delivery Android app with prescription uploads, live tracking, and chat.",
+        ["Java", "Spring Boot", "Android", "Firebase"],
+        "View on GitHub",
+        "#3b82f6",
     ),
     (
         "liveena",
@@ -589,11 +603,9 @@ SERVICES = [
 ]
 
 WORK = [
-    ("smartcity", "SmartCity360", "DESIGN PATTERNS"),
     ("toko", "Toko Chat App", "REAL-TIME MOBILE"),
     ("techmart", "TechMart Online", "JAKARTA EE"),
     ("cbcbank", "CBC Banking System", "FINTECH DESKTOP"),
-    ("smoothy", "Mr. Smoothy POS", "RETAIL SYSTEM"),
     ("robotarm", "4-Motor Robotic Arm", "IOT & HARDWARE"),
 ]
 
