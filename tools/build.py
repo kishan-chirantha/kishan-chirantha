@@ -562,12 +562,12 @@ PRODUCTS = [
         "#3b82f6",
     ),
     (
-        "trustway",
-        "TRUSTWAY",
-        "Industry web platform with multi-step registration workflows and a RESTful Eloquent backend.",
-        ["React", "Vite", "Laravel", "MySQL"],
+        "cbcbank",
+        "CBC BANKING",
+        "Desktop banking system with account management, transactions, and secure banking operations.",
+        ["Java", "JavaFX", "MySQL"],
         "View on GitHub",
-        "#4ade80",
+        "#ef4444",
     ),
     (
         "liveena",
