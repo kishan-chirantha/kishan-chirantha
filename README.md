@@ -43,15 +43,9 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s03.svg"><img src="assets/light/s03.svg" width="100%" alt="Selected engineering work"></picture>
 
 <p align="center">
-<a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/w-smartcity.svg"><img src="assets/light/w-smartcity.svg" width="32%" alt="SmartCity360"></picture></a>
 <a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/w-toko.svg"><img src="assets/light/w-toko.svg" width="32%" alt="Toko Chat Application"></picture></a>
 <a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/w-techmart.svg"><img src="assets/light/w-techmart.svg" width="32%" alt="TechMart Online"></picture></a>
-</p>
-
-<p align="center">
-
-<a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/w-smoothy.svg"><img src="assets/light/w-smoothy.svg" width="32%" alt="Mr. Smoothy POS"></picture></a>
-<a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/w-robotarm.svg"><img src="assets/light/w-robotarm.svg" width="32%" alt="4-Motor Robotic Arm"></picture></a>
+  <a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/w-robotarm.svg"><img src="assets/light/w-robotarm.svg" width="32%" alt="4-Motor Robotic Arm"></picture></a>
 </p>
 <br>
 
