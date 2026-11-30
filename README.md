@@ -15,7 +15,7 @@
 
 <p align="center">
 <a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-carelink.svg"><img src="assets/light/p-carelink.svg" width="32%" alt="CareLink Pharmacy"></picture></a>
-<a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-trustway.svg"><img src="assets/light/p-trustway.svg" width="32%" alt="TrustWay Platform"></picture></a>
+<a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/w-cbcbank.svg"><img src="assets/light/w-cbcbank.svg" width="32%" alt="CBC Banking System"></picture></a>
 <a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-liveena.svg"><img src="assets/light/p-liveena.svg" width="32%" alt="Liveena Super Mart POS"></picture></a>
 </p>
 <br>
@@ -44,7 +44,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/w-cbcbank.svg"><img src="assets/light/w-cbcbank.svg" width="32%" alt="CBC Banking System"></picture></a>
+
 <a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/w-smoothy.svg"><img src="assets/light/w-smoothy.svg" width="32%" alt="Mr. Smoothy POS"></picture></a>
 <a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/w-robotarm.svg"><img src="assets/light/w-robotarm.svg" width="32%" alt="4-Motor Robotic Arm"></picture></a>
 </p>
