@@ -37,35 +37,60 @@ I enjoy understanding how systems work internally, designing efficient applicati
 
 ## Technical Expertise
 
-<div align="center">
+<p align="center">
+  <kbd>
+    <kbd>Languages</kbd>
+    <br><br>
+    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" title="Java"/>
+    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" title="JavaScript"/>
+    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" title="HTML5"/>
+    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" title="CSS3"/>
+  </kbd>
 
-  **Languages**
+  <kbd>
+    <kbd>Backend & Frameworks</kbd>
+    <br><br>
+    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" title="Spring Boot"/>
+    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/hibernate/hibernate-original.svg" title="Hibernate"/>
+    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg" title="Jakarta EE"/>
+  </kbd>
 
-  <img src="https://skillicons.dev/icons?i=java,js,ts,php,cpp&theme=dark" alt="Programming languages" />
+  <kbd>
+    <kbd>Frontend & Mobile</kbd>
+    <br><br>
+    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" title="React"/>
+    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" title="React Native"/>
+    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" title="Android"/>
+  </kbd>
 
-  <br/><br/>
+  <kbd>
+    <kbd>Database & Cloud</kbd>
+    <br><br>
+    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" title="MySQL"/>
+    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-original.svg" title="Firebase"/>
+     <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" title="sqlite"/>
+  </kbd>
 
-  **Frontend & Mobile Development**
+  <kbd>
+    <kbd>Tools & Platforms</kbd>
+    <br><br>
+    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" title="Git"/>
+    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" title="GitHub"/>
+    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/maven/maven-original.svg" title="Maven"/>
+    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/intellij/intellij-original.svg" title="IntelliJ IDEA"/>
+    <img width="35px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" title="Postman"/>
+  </kbd>
+</p>
 
-  <img src="https://skillicons.dev/icons?i=react,html,css,bootstrap,tailwind&theme=dark" alt="Frontend technologies" />
+<p align="center">
+  <img src="https://media.giphy.com/media/7j2hfyeVcDtf2/giphy.gif" width="42" alt="Coding animation"/>
+</p>
 
-  <br/><br/>
-
-  **Backend & Databases**
-
-  <img src="https://skillicons.dev/icons?i=spring,hibernate,mysql,firebase&theme=dark" alt="Backend technologies and databases" />
-
-  <br/><br/>
-
-  **Tools & Development Environment**
-
-  <img src="https://skillicons.dev/icons?i=git,github,idea,clion,phpstorm,androidstudio,vscode,postman&theme=dark" alt="Development tools" />
-
-</div>
-
-<br/>
-
-**Additional technologies:** Jakarta EE, Enterprise JavaBeans (EJB), Servlets, JSP, WebSockets, Maven, JPA, and Payara Server.
+<p align="center">
+  <sub>
+    Additional technologies: Jakarta EE, EJB, Servlets, JSP, WebSockets, JPA, Payara Server
+  </sub>
+</p>
 
 <br/>
 
