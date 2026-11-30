@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 128" width="1200" height="128">
+  <defs>
+    <radialGradient id="ctaGlow" cx="90%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#FF5500" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#0D0D0F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="1" y="1" width="1198" height="126" rx="18" fill="#0D0D0F" stroke="#26262C" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1198" height="126" rx="18" fill="url(#ctaGlow)"/>
+  <text x="42" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="-0.4" fill="#FAFAFA">Have a project or engineering role in mind?</text>
+  <text x="42" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" fill="#A1A1AA">Let&apos;s build it together — kishanchirantha01@gmail.com</text>
+  <rect x="942" y="41" width="216" height="46" rx="23" fill="#FF5500"/>
+  <text x="1050" y="69" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Get in Touch →</text>
+</svg>

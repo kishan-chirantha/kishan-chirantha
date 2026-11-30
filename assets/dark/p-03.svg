@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 386 218" width="386" height="218">
-  <rect x="1" y="1" width="384" height="216" rx="16" fill="#131820" stroke="#262C36" stroke-width="1.4"/>
-  <rect x="24" y="22" width="77" height="24" rx="6" fill="#0C2D48" stroke="#1E3A5F"/>
-  <text x="62.5" y="38" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#38BDF8">JAVA EE</text>
-  <text x="24" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.3" fill="#F4F4F5">Distributed Backend System</text>
-  <text x="24" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#A1A1AA">Multi-tier enterprise application</text><text x="24" y="139" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#A1A1AA">leveraging Jakarta EE, EJB, JPA,</text><text x="24" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#A1A1AA">and WebSockets on Payara Server.</text>
-  <line x1="24" y1="182" x2="362" y2="182" stroke="#262C36" stroke-width="1"/>
-  <text x="24" y="201" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#71717A">Jakarta EE • EJB • Payara</text>
-</svg>
