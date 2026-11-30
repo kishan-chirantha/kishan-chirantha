@@ -1,13 +1,17 @@
 """Builds every graphic in the GitHub profile README in the Victor Studios aesthetic.
 
-Self-contained: zero external fonts or local image paths required.
+Reads your portrait photo and project screenshots from tools/images/ and embeds
+them directly into self-contained light & dark SVGs.
 Run: python3 tools/build.py
-Outputs go to assets/dark and assets/light (hero.svg and cta.svg are shared).
 """
+import base64
+import io
 import os
 from html import escape
+from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+IMG_DIR = os.path.join(ROOT, "tools", "images")
 OUT = os.path.join(ROOT, "assets")
 
 # Victor Studios palette
@@ -17,7 +21,6 @@ CREAM = "#f7f0dc"
 INDIGO_DEEP = "#1e1670"
 PINK = "#f472b6"
 VIOLET = "#a855f7"
-CYAN = "#22d3ee"
 
 THEMES = {
     "dark": dict(
@@ -46,6 +49,37 @@ THEMES = {
 
 FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 FONT_MONO = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+
+
+def find_image(stem):
+    for ext in ("png", "jpg", "jpeg", "webp"):
+        p = os.path.join(IMG_DIR, f"{stem}.{ext}")
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def img_uri(path, w, h=None, fmt="JPEG", q=84, cover=True):
+    im = Image.open(path)
+    im = im.convert("RGBA" if fmt == "PNG" else "RGB")
+    if h:
+        if cover:
+            sc = max(w / im.width, h / im.height)
+            im = im.resize((round(im.width * sc), round(im.height * sc)), Image.LANCZOS)
+            left = (im.width - w) // 2
+            im = im.crop((left, 0, left + w, h))
+        else:
+            im.thumbnail((w, h), Image.LANCZOS)
+    else:
+        im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+
+    buf = io.BytesIO()
+    if fmt == "PNG":
+        im.save(buf, "PNG", optimize=True)
+    else:
+        im.save(buf, "JPEG", quality=q, optimize=True)
+    mime = "png" if fmt == "PNG" else "jpeg"
+    return f"data:image/{mime};base64,{base64.b64encode(buf.getvalue()).decode()}", im.size
 
 
 def text_width(s, size, mono=False, spacing=0.0):
@@ -99,8 +133,8 @@ class Svg:
     def render(self):
         style = f"<style>{''.join(self.css)}</style>" if self.css else ""
         return (
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" '
-            f'viewBox="0 0 {self.w} {self.h}">'
+            f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+            f'width="{self.w}" height="{self.h}" viewBox="0 0 {self.w} {self.h}">'
             f'<defs>{style}{"".join(self.defs)}</defs>'
             f'{"".join(self.parts)}</svg>'
         )
@@ -118,7 +152,6 @@ def save(svg, *path):
 # ---------------------------------------------------------------- crisp 24x24 vector icons
 
 ICONS = {
-    "globe": "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.9 8ZM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96ZM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26Zm.84 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.1 16Zm2.95-8H5.1a7.99 7.99 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.05 8ZM12 19.96A14.1 14.1 0 0 1 10.09 16h3.82A14.1 14.1 0 0 1 12 19.96ZM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4Zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56ZM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38Z",
     "linkedin": "M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z",
     "mail": "M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z",
     "github": "M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z",
@@ -158,13 +191,13 @@ def hero():
   <stop offset="0.45" stop-color="{INDIGO_DEEP}" stop-opacity="0.55"/>
   <stop offset="1" stop-color="{INK}" stop-opacity="0"/>
 </radialGradient>
-<radialGradient id="gOrange" cx="0.68" cy="1.05" r="0.58">
+<radialGradient id="gOrange" cx="0.62" cy="1.05" r="0.55">
   <stop offset="0" stop-color="{ORANGE}" stop-opacity="0.75"/>
   <stop offset="0.5" stop-color="#b8430a" stop-opacity="0.25"/>
   <stop offset="1" stop-color="{INK}" stop-opacity="0"/>
 </radialGradient>
 <radialGradient id="gHalo" cx="0.5" cy="0.5" r="0.5">
-  <stop offset="0" stop-color="{ORANGE}" stop-opacity="0.50"/>
+  <stop offset="0" stop-color="{ORANGE}" stop-opacity="0.55"/>
   <stop offset="1" stop-color="{ORANGE}" stop-opacity="0"/>
 </radialGradient>
 <linearGradient id="gName" x1="0" x2="1">
@@ -174,7 +207,12 @@ def hero():
 </linearGradient>
 <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
   <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity="0.045"/>
-</pattern>''')
+</pattern>
+<linearGradient id="fadeBottom" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0.74" stop-color="#fff"/>
+  <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+</linearGradient>
+<mask id="photoMask"><rect width="{W}" height="{H}" fill="url(#fadeBottom)"/></mask>''')
 
     s.css.append('''
 .up{opacity:0;animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
@@ -191,42 +229,34 @@ def hero():
     s.add(f'<rect width="{W}" height="{H}" fill="url(#gIndigo)"/>')
     s.add(f'<rect width="{W}" height="{H}" fill="url(#gOrange)"/>')
 
-    # Right-side glow + modern architecture/code window
-    s.add('<circle cx="1020" cy="310" r="260" fill="url(#gHalo)"/>')
-    s.add('<rect x="815" y="138" width="410" height="310" rx="22" fill="#12131a" fill-opacity="0.92" stroke="#ffffff" stroke-opacity="0.14"/>')
-    s.add('<circle cx="842" cy="162" r="5" fill="#ff5f56"/><circle cx="860" cy="162" r="5" fill="#ffbd2e"/><circle cx="878" cy="162" r="5" fill="#27c93f"/>')
-    s.text(1202, 166, "SystemArchitecture.java", 12, "#9aa0ad", weight=500, mono=True, anchor="end")
-    s.add('<line x1="815" y1="184" x2="1225" y2="184" stroke="#ffffff" stroke-opacity="0.08"/>')
+    # Right-side halo + your personal photo (tools/images/me.png or me.jpg)
+    s.add('<circle cx="1010" cy="330" r="260" fill="url(#gHalo)"/>')
+    me_path = find_image("me")
+    if me_path:
+        is_alpha = me_path.lower().endswith((".png", ".webp"))
+        if is_alpha:
+            uri, (pw, ph) = img_uri(me_path, 450, fmt="PNG")
+            img_x = 1235 - pw
+            img_y = max(75, H - ph + 30)
+            s.add(f'<image href="{uri}" x="{img_x}" y="{img_y}" width="{pw}" height="{ph}" mask="url(#photoMask)"/>')
+        else:
+            uri, _ = img_uri(me_path, 360, 410, fmt="JPEG", q=86)
+            s.defs.append('<clipPath id="portraitClip"><rect x="850" y="118" width="360" height="410" rx="28"/></clipPath>')
+            s.add(f'<image href="{uri}" x="850" y="118" width="360" height="410" clip-path="url(#portraitClip)" mask="url(#photoMask)"/>')
+            s.add('<rect x="850" y="118" width="360" height="410" rx="28" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>')
 
-    code_lines = [
-        ("@SpringBootApplication", "#ff7a33"),
-        ("public class KishanEngine {", "#f7f0dc"),
-        ("  stack = [Java, React, Android];", "#22d3ee"),
-        ("  focus = \"Scalable Systems\";", "#a855f7"),
-        ("  status = State.READY_TO_SHIP;", "#4ade80"),
-        ("}", "#f7f0dc"),
-    ]
-    for idx, (cl, col) in enumerate(code_lines):
-        s.text(840, 218 + idx * 28, cl, 14, col, weight=500, mono=True)
-
-    # Metrics mini-cards inside right terminal
-    s.add('<rect x="838" y="384" width="174" height="44" rx="12" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.1"/>')
-    s.text(852, 411, "REST + WebSockets", 12, CREAM, weight=600, mono=True)
-    s.add('<rect x="1024" y="384" width="178" height="44" rx="12" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.1"/>')
-    s.text(1038, 411, "Clean Architecture", 12, ORANGE, weight=600, mono=True)
-
-    # Floating chips around the right panel
+    # Floating skill chips around your photo
     chips = [
-        ("Spring Boot", "spring", 755, 114, 0),
-        ("React Native", "react", 1075, 108, 1.5),
-        ("Jakarta EE", "java", 752, 422, 3),
-        ("Android", "android", 1102, 464, 4.5),
+        ("Spring Boot", "spring", 770, 185, 0),
+        ("React Native", "react", 1110, 145, 1.5),
+        ("Jakarta EE", "java", 785, 405, 3),
+        ("Android", "android", 1095, 455, 4.5),
     ]
     for label, ic, x, y, d in chips:
         w = int(text_width(label, 16) + 56)
         s.add(
             f'<g class="float" style="animation-delay:-{d}s">'
-            f'<rect x="{x}" y="{y}" width="{w}" height="42" rx="21" fill="#171822" fill-opacity="0.92" stroke="#ffffff" stroke-opacity="0.18"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="42" rx="21" fill="#171822" fill-opacity="0.88" stroke="#ffffff" stroke-opacity="0.18"/>'
             + draw_icon(ic, x + 15, y + 11, 20, ORANGE)
         )
         s.text(x + 42, y + 26, label, 16, CREAM, weight=600)
@@ -252,7 +282,6 @@ def hero():
     s.add("</g>")
 
     # Typewriter line
-    prefix = "I design &amp; build "
     s.text(56, 322, "I design & build ", 31, "#d6d2e4", weight=500)
     px = 56 + text_width("I design & build ", 31)
     phrases = [
@@ -347,76 +376,22 @@ def chip_row(s, t, x, y, items, size=13):
     return x
 
 
-def draw_preview_art(s, kind, w, h, accent):
-    """Draws rich UI mockup previews inside product and work cards."""
-    s.add(f'<rect x="0" y="0" width="{w}" height="{h}" fill="#0e0f15"/>')
-    s.defs.append(
-        f'<radialGradient id="pvGlow" cx="0.8" cy="0.2" r="0.8">'
-        f'<stop offset="0" stop-color="{accent}" stop-opacity="0.35"/>'
-        f'<stop offset="1" stop-color="#0e0f15" stop-opacity="0"/></radialGradient>'
-    )
-    s.add(f'<rect x="0" y="0" width="{w}" height="{h}" fill="url(#pvGlow)"/>')
-
-    if kind == "carelink":
-        # Mobile pharmacy UI mockup
-        s.add('<rect x="116" y="24" width="180" height="270" rx="24" fill="#171923" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>')
-        s.add(f'<rect x="132" y="46" width="148" height="58" rx="12" fill="{accent}" fill-opacity="0.22" stroke="{accent}" stroke-opacity="0.5"/>')
-        s.text(144, 70, "CareLink Rx", 13, CREAM, weight=700)
-        s.text(144, 90, "Order #204 • In Transit", 10, "#9aa0ad", mono=True)
-        for row in range(3):
-            ry = 118 + row * 48
-            s.add(f'<rect x="132" y="{ry}" width="148" height="38" rx="10" fill="#ffffff" fill-opacity="0.06"/>')
-            s.add(f'<circle cx="150" cy="{ry + 19}" r="8" fill="{accent}"/>')
-            s.add(f'<rect x="166" y="{ry + 12}" width="72" height="6" rx="3" fill="#f7f0dc" fill-opacity="0.7"/>')
-            s.add(f'<rect x="166" y="{ry + 23}" width="46" height="5" rx="2.5" fill="#9aa0ad" fill-opacity="0.5"/>')
-
-    elif kind == "trustway":
-        # Multi-step web platform mockup
-        s.add('<rect x="34" y="34" width="344" height="240" rx="16" fill="#161822" stroke="#ffffff" stroke-opacity="0.14"/>')
-        s.add('<circle cx="52" cy="52" r="4" fill="#ff5f56"/><circle cx="66" cy="52" r="4" fill="#ffbd2e"/><circle cx="80" cy="52" r="4" fill="#27c93f"/>')
-        for step in range(4):
-            sx = 62 + step * 76
-            col = accent if step < 3 else "#2a2d3a"
-            s.add(f'<rect x="{sx}" y="76" width="58" height="6" rx="3" fill="{col}"/>')
-        s.text(62, 114, "Overseas Candidate Profile", 14, CREAM, weight=700)
-        s.add('<rect x="62" y="130" width="288" height="34" rx="8" fill="#ffffff" fill-opacity="0.06"/>')
-        s.add('<rect x="62" y="174" width="180" height="34" rx="8" fill="#ffffff" fill-opacity="0.06"/>')
-        s.add(f'<rect x="254" y="174" width="96" height="34" rx="8" fill="{accent}"/>')
-        s.text(302, 195, "Verify →", 12, "#0b0c10", weight=700, anchor="middle")
-
-    elif kind == "liveena":
-        # Desktop POS checkout mockup
-        s.add('<rect x="28" y="30" width="356" height="248" rx="14" fill="#151720" stroke="#ffffff" stroke-opacity="0.14"/>')
-        s.add('<rect x="44" y="48" width="204" height="212" rx="10" fill="#ffffff" fill-opacity="0.04"/>')
-        for r in range(4):
-            ry = 64 + r * 38
-            s.add(f'<rect x="56" y="{ry}" width="110" height="8" rx="4" fill="#f7f0dc" fill-opacity="0.65"/>')
-            s.add(f'<rect x="192" y="{ry}" width="42" height="8" rx="4" fill="{accent}"/>')
-        s.add(f'<rect x="260" y="48" width="108" height="96" rx="10" fill="{accent}" fill-opacity="0.2" stroke="{accent}" stroke-opacity="0.5"/>')
-        s.text(314, 84, "TOTAL", 10, "#9aa0ad", mono=True, anchor="middle")
-        s.text(314, 114, "Rs 4,850", 16, CREAM, weight=800, anchor="middle")
-        s.add(f'<rect x="260" y="156" width="108" height="44" rx="10" fill="{accent}"/>')
-        s.text(314, 182, "F2 • PAY", 12, "#ffffff", weight=700, mono=True, anchor="middle")
-
-    else:
-        # Clean architecture / schematic preview for Selected Work cards
-        s.add('<rect x="34" y="28" width="344" height="210" rx="14" fill="#161822" stroke="#ffffff" stroke-opacity="0.13"/>')
-        s.add(f'<rect x="56" y="50" width="116" height="32" rx="8" fill="{accent}" fill-opacity="0.2" stroke="{accent}" stroke-opacity="0.5"/>')
-        s.text(114, 70, kind.upper(), 11, CREAM, weight=700, mono=True, anchor="middle")
-        s.add('<rect x="56" y="102" width="136" height="52" rx="10" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.1"/>')
-        s.add('<rect x="218" y="102" width="136" height="52" rx="10" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.1"/>')
-        s.add(f'<line x1="192" y1="128" x2="218" y2="128" stroke="{accent}" stroke-width="2"/>')
-        s.add('<rect x="56" y="170" width="298" height="44" rx="10" fill="#ffffff" fill-opacity="0.04"/>')
-        s.add(f'<circle cx="78" cy="192" r="6" fill="{accent}"/>')
-        s.add('<rect x="96" y="188" width="160" height="8" rx="4" fill="#f7f0dc" fill-opacity="0.55"/>')
+def draw_fallback_cover(s, label, w, h, accent):
+    s.add(f'<rect x="0" y="0" width="{w}" height="{h}" fill="#12131a"/>')
+    s.text(w / 2, h / 2 + 6, label, 18, "#9aa0ad", weight=700, mono=True, anchor="middle", spacing=2)
 
 
-def product_card(t, name, art_kind, tagline, chips, url_label, accent):
+def product_card(t, slug, name, tagline, chips, url_label, accent):
     W, H = 412, 560
     s = Svg(W, H)
     card_frame(s, t, W, H)
+    img_path = find_image(slug)
     s.add('<g clip-path="url(#cf)">')
-    draw_preview_art(s, art_kind, W, 309, accent)
+    if img_path:
+        uri, _ = img_uri(img_path, 618, 464, fmt="JPEG", q=84)
+        s.add(f'<image href="{uri}" x="0" y="0" width="{W}" height="309" preserveAspectRatio="xMidYMid slice"/>')
+    else:
+        draw_fallback_cover(s, name, W, 309, accent)
     s.add("</g>")
     s.add(f'<rect x="0" y="309" width="{W}" height="1" fill="{t["line"]}"/>')
     s.add(f'<rect x="28" y="336" width="8" height="30" rx="4" fill="{accent}"/>')
@@ -447,12 +422,17 @@ def service_card(t, title, desc, icons, foot):
     return s
 
 
-def work_card(t, title, kind, tag_key):
+def work_card(t, slug, title, kind):
     W, H = 412, 336
     s = Svg(W, H)
     card_frame(s, t, W, H, 22)
+    img_path = find_image(slug)
     s.add('<g clip-path="url(#cf)">')
-    draw_preview_art(s, tag_key, W, 266, ORANGE)
+    if img_path:
+        uri, _ = img_uri(img_path, 618, 400, fmt="JPEG", q=84)
+        s.add(f'<image href="{uri}" x="0" y="0" width="{W}" height="266" preserveAspectRatio="xMidYMin slice"/>')
+    else:
+        draw_fallback_cover(s, title.upper(), W, 266, ORANGE)
     s.add("</g>")
     s.add(f'<rect x="0" y="266" width="{W}" height="1" fill="{t["line"]}"/>')
     s.text(24, 306, title, 20, t["text"], weight=700)
@@ -576,7 +556,6 @@ PRODUCTS = [
     (
         "carelink",
         "CARELINK",
-        "carelink",
         "M-commerce pharmacy delivery Android app with prescription uploads, live tracking, and chat.",
         ["Java", "Spring Boot", "Android", "Firebase"],
         "View on GitHub",
@@ -585,7 +564,6 @@ PRODUCTS = [
     (
         "trustway",
         "TRUSTWAY",
-        "trustway",
         "Industry web platform with multi-step registration workflows and a RESTful Eloquent backend.",
         ["React", "Vite", "Laravel", "MySQL"],
         "View on GitHub",
@@ -594,7 +572,6 @@ PRODUCTS = [
     (
         "liveena",
         "LIVEENA POS",
-        "liveena",
         "Production grocery Point of Sale desktop app with keyboard-driven checkout and bill reopening.",
         ["Electron", "React", "TypeScript"],
         "View on GitHub",
@@ -612,12 +589,12 @@ SERVICES = [
 ]
 
 WORK = [
-    ("smartcity", "SmartCity360", "DESIGN PATTERNS", "GoF Architecture"),
-    ("toko", "Toko Chat App", "REAL-TIME MOBILE", "WebSockets"),
-    ("techmart", "TechMart Online", "JAKARTA EE", "JMS + Payara"),
-    ("cbcbank", "CBC Banking System", "FINTECH DESKTOP", "JasperReports"),
-    ("smoothy", "Mr. Smoothy POS", "RETAIL SYSTEM", "Java Swing"),
-    ("robotarm", "4-Motor Robotic Arm", "IOT & HARDWARE", "ESP32 + React"),
+    ("smartcity", "SmartCity360", "DESIGN PATTERNS"),
+    ("toko", "Toko Chat App", "REAL-TIME MOBILE"),
+    ("techmart", "TechMart Online", "JAKARTA EE"),
+    ("cbcbank", "CBC Banking System", "FINTECH DESKTOP"),
+    ("smoothy", "Mr. Smoothy POS", "RETAIL SYSTEM"),
+    ("robotarm", "4-Motor Robotic Arm", "IOT & HARDWARE"),
 ]
 
 PILLS = [
@@ -643,12 +620,12 @@ def main():
             ("05", "ACTIVITY", "Building in public", "Updated daily by GitHub Actions"),
         ]:
             sizes[f"{name}/s{key}"] = save(section(t, key, label, title, note), name, f"s{key}.svg")
-        for slug, nm, art, tag, chips, url, acc in PRODUCTS:
-            sizes[f"{name}/p-{slug}"] = save(product_card(t, nm, art, tag, chips, url, acc), name, f"p-{slug}.svg")
+        for slug, nm, tag, chips, url, acc in PRODUCTS:
+            sizes[f"{name}/p-{slug}"] = save(product_card(t, slug, nm, tag, chips, url, acc), name, f"p-{slug}.svg")
         for slug, title, desc, icons in SERVICES:
             sizes[f"{name}/sv-{slug}"] = save(service_card(t, title, desc, icons, "GET IN TOUCH"), name, f"sv-{slug}.svg")
-        for slug, title, kind, tag_key in WORK:
-            sizes[f"{name}/w-{slug}"] = save(work_card(t, title, kind, tag_key), name, f"w-{slug}.svg")
+        for slug, title, kind in WORK:
+            sizes[f"{name}/w-{slug}"] = save(work_card(t, slug, title, kind), name, f"w-{slug}.svg")
         for slug, label, ic in PILLS:
             sizes[f"{name}/l-{slug}"] = save(pill(t, label, ic), name, f"l-{slug}.svg")
         sizes[f"{name}/stack"] = save(stack(t), name, "stack.svg")
