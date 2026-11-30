@@ -1,14 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 128" width="1200" height="128">
-  <defs>
-    <radialGradient id="ctaGlow" cx="90%" cy="50%" r="45%">
-      <stop offset="0%" stop-color="#FF5500" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#0D0D0F" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect x="1" y="1" width="1198" height="126" rx="18" fill="#0D0D0F" stroke="#26262C" stroke-width="1.5"/>
-  <rect x="1" y="1" width="1198" height="126" rx="18" fill="url(#ctaGlow)"/>
-  <text x="42" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="-0.4" fill="#FAFAFA">Have a project or engineering role in mind?</text>
-  <text x="42" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" fill="#A1A1AA">Let&apos;s build it together — kishanchirantha01@gmail.com</text>
-  <rect x="942" y="41" width="216" height="46" rx="23" fill="#FF5500"/>
-  <text x="1050" y="69" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Get in Touch →</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300"><defs><style>.sh{animation:sh 3.2s ease-in-out infinite}@keyframes sh{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}</style>
+<clipPath id="cc"><rect width="1280" height="300" rx="28"/></clipPath>
+<radialGradient id="ca" cx="0.15" cy="0" r="0.8">
+  <stop offset="0" stop-color="#3b22b8" stop-opacity="0.9"/>
+  <stop offset="1" stop-color="#0b0c10" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="cb" cx="0.85" cy="1.1" r="0.7">
+  <stop offset="0" stop-color="#ff6a00" stop-opacity="0.8"/>
+  <stop offset="1" stop-color="#0b0c10" stop-opacity="0"/>
+</radialGradient>
+<pattern id="cg" width="48" height="48" patternUnits="userSpaceOnUse">
+  <path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity="0.045"/>
+</pattern>
+<linearGradient id="cn" x1="0" x2="1">
+  <stop offset="0" stop-color="#ff6a00"/>
+  <stop offset="0.55" stop-color="#f472b6"/>
+  <stop offset="1" stop-color="#a855f7"/>
+</linearGradient></defs><g clip-path="url(#cc)"><rect width="1280" height="300" fill="#0b0c10"/><rect width="1280" height="300" fill="url(#cg)"/><rect width="1280" height="300" fill="url(#ca)"/><rect width="1280" height="300" fill="url(#cb)"/></g><text x="64" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" fill="#ff6a00" text-anchor="start" letter-spacing="3" >HAVE A PROJECT OR ROLE IN MIND?</text><text x="60" y="168" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="72" font-weight="800" fill="#f7f0dc" text-anchor="start" letter-spacing="-2" >Let&#x27;s build it</text><text x="514.5600000000002" y="168" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="72" font-weight="800" fill="url(#cn)" text-anchor="start" letter-spacing="-2" >together.</text><text x="64" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#c9c3d8" text-anchor="start" >Enterprise Java backends, full-stack web platforms, mobile apps, and POS systems.</text><g class="sh"><rect x="960" y="196" width="256" height="60" rx="30" fill="#ff6a00"/><text x="994" y="234" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#ffffff" text-anchor="start" >Get in touch</text><path d="M1166 220 l12 0 m0 0 l0 12 m0 -12 l-14 14" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></g><text x="1216" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="500" fill="#c9c3d8" text-anchor="end" >kishanchirantha01@gmail.com</text><rect x="0.5" y="0.5" width="1279" height="299" rx="28" fill="none" stroke="#fff" stroke-opacity="0.1"/></svg>
