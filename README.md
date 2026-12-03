@@ -14,14 +14,14 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s01.svg"><img src="assets/light/s01.svg" width="100%" alt="Products & systems I've built"></picture>
 
 <p align="center">
+<a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-liveena.svg"><img src="assets/light/p-liveena.svg" width="32%" alt="Liveena Super Mart POS"></picture></a>
+  <a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-carelink.svg"><img src="assets/light/p-carelink.svg" width="32%" alt="CareLink Pharmacy"></picture></a>
 <a href="https://github.com/kishan-chirantha?tab=repositories">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-cbcbank.svg">
     <img src="assets/light/p-cbcbank.svg" width="32%" alt="CBC Banking System">
   </picture>
 </a>
-  <a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-carelink.svg"><img src="assets/light/p-carelink.svg" width="32%" alt="CareLink Pharmacy"></picture></a>
-<a href="https://github.com/kishan-chirantha?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-liveena.svg"><img src="assets/light/p-liveena.svg" width="32%" alt="Liveena Super Mart POS"></picture></a>
 </p>
 <br>
 
