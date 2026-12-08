@@ -54,10 +54,21 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/stack.svg"><img src="assets/light/stack.svg" width="100%" alt="Java, Spring Boot, Hibernate, Jakarta EE, Laravel, JavaScript, TypeScript, React, React Native, Android, Electron, MySQL, Firebase, SQLite"></picture>
 <br><br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s05.svg"><img src="assets/light/s05.svg" width="100%" alt="Building in public"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kishan-chirantha/kishan-chirantha/output/snake-dark.svg"><img src="https://raw.githubusercontent.com/kishan-chirantha/kishan-chirantha/output/snake-light.svg" width="100%" alt="Contribution graph being eaten by an orange snake"></picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/s05.svg">
+  <img src="assets/light/s05.svg" width="100%" alt="Building in public">
+</picture>
+
+<p align="center">
+  <img
+    src="gh-space-shooter.webp"
+    width="100%"
+    alt="GitHub Contribution Space Shooter Game"
+  />
+</p>
 <br><br>
+
 
 <a href="mailto:kishanchirantha01@gmail.com"><img src="assets/cta.svg" width="100%" alt="Have a project or engineering role in mind? Let's build it together."></a>
 
