@@ -236,11 +236,22 @@ def hero():
     s.css.append('''
 .up{opacity:0;animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.walk{animation:walk 2.4s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes walk{
+  0%{opacity:0;transform:translateX(-760px) translateY(0) rotate(0deg)}
+  10%{opacity:1}
+  22%{transform:translateX(-590px) translateY(-10px) rotate(3deg)}
+  36%{transform:translateX(-430px) translateY(0) rotate(-3deg)}
+  52%{transform:translateX(-270px) translateY(-10px) rotate(3deg)}
+  68%{transform:translateX(-120px) translateY(0) rotate(-2.5deg)}
+  84%{transform:translateX(-40px) translateY(-7px) rotate(2deg)}
+  100%{opacity:1;transform:translateX(0) translateY(0) rotate(0deg)}
+}
 .float{animation:float 6s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .pulse{animation:pulse 2s ease-out infinite;transform-origin:center;transform-box:fill-box}
 @keyframes pulse{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
-''')
+''') 
 
     s.add('<g clip-path="url(#frame)">')
     s.add(f'<rect width="{W}" height="{H}" fill="{INK}"/>')
@@ -257,7 +268,12 @@ def hero():
             uri, (pw, ph) = img_uri(me_path, 450, fmt="PNG")
             img_x = 1235 - pw
             img_y = max(75, H - ph + 30)
-            s.add(f'<image href="{uri}" x="{img_x}" y="{img_y}" width="{pw}" height="{ph}" mask="url(#photoMask)"/>')
+            s.add(
+                f'<g class="walk">'
+                f'<g class="float" style="animation-delay:2.4s">'
+                f'<image href="{uri}" x="{img_x}" y="{img_y}" width="{pw}" height="{ph}" mask="url(#photoMask)"/>'
+                f'</g></g>'
+            )
         else:
             uri, _ = img_uri(me_path, 360, 410, fmt="JPEG", q=86)
             s.defs.append('<clipPath id="portraitClip"><rect x="850" y="118" width="360" height="410" rx="28"/></clipPath>')
@@ -287,14 +303,14 @@ def hero():
 
     s.add('<g><rect x="928" y="44" width="304" height="40" rx="20" fill="#000" fill-opacity="0.38" stroke="#ffffff" stroke-opacity="0.16"/>')
     s.add('<circle cx="952" cy="64" r="5" fill="#25d366"/><circle class="pulse" cx="952" cy="64" r="5" fill="#25d366"/></g>')
-    s.text(968, 69, "Open for internships &amp; projects", 15, CREAM, weight=500)
+    s.text(968, 69, "Open for internships & projects", 15, CREAM, weight=500)
 
     # Headline
     s.add('<g class="up" style="animation-delay:.1s">')
     s.text(56, 158, "FULL-STACK + ENTERPRISE ENGINEERING", 15, ORANGE, weight=600, mono=True, spacing=3)
     s.add('</g><g class="up" style="animation-delay:.25s">')
     s.text(52, 260, "Hi, I'm", 98, CREAM, weight=800, display=True, spacing=-3)
-    mx = 52 + text_width("Hi, I'm ", 98, spacing=-3)
+    mx = 52 + text_width("Hi, I'm ", 98, spacing=-3)+ 14
     s.text(mx, 260, "Kishan", 98, "url(#gName)", weight=800, display=True, spacing=-3)
     s.add("</g>")
 
@@ -646,6 +662,7 @@ def main():
         sizes[f"{name}/stack"] = save(stack(t), name, "stack.svg")
     total = sum(sizes.values())
     print(f"Generated {len(sizes)} SVGs ({total / 1024:.1f} KB total) in assets/")
+
 
 
 if __name__ == "__main__":
