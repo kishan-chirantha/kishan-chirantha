@@ -1,7 +1,7 @@
 """Builds every graphic in the GitHub profile README in the Victor Studios aesthetic.
 
-Reads your portrait photo and project screenshots from tools/images/ and embeds
-them directly into self-contained light & dark SVGs.
+Reads your portrait photo / walking robot GIF and project screenshots from tools/images/
+and embeds them directly into self-contained light & dark SVGs.
 Run: python3 tools/build.py
 """
 import base64
@@ -63,12 +63,15 @@ def embedded_font_css():
         if os.path.isfile(path):
             with open(path, "rb") as f:
                 encoded = base64.b64encode(f.read()).decode("ascii")
-            css.append(f'@font-face{{font-family:"{family}";src:url(data:font/ttf;base64,{encoded}) format("truetype");font-weight:100 900;font-style:normal}}')
+            css.append(
+                f'@font-face{{font-family:"{family}";src:url(data:font/ttf;base64,{encoded}) '
+                f'format("truetype");font-weight:100 900;font-style:normal}}'
+            )
     return "".join(css)
 
 
 def find_image(stem):
-    for ext in ("png", "jpg", "jpeg", "webp"):
+    for ext in ("png", "jpg", "jpeg", "webp", "gif"):
         p = os.path.join(IMG_DIR, f"{stem}.{ext}")
         if os.path.exists(p):
             return p
@@ -189,7 +192,7 @@ ICONS = {
     "laravel": "M21.48 6.83l-3.6-2.08a.5.5 0 0 0-.5 0l-3.6 2.08a.5.5 0 0 0-.25.43v3.94l-3.1 1.79V4.89a.5.5 0 0 0-.25-.43l-3.6-2.08a.5.5 0 0 0-.5 0l-3.6 2.08a.5.5 0 0 0-.25.43v12.06a.5.5 0 0 0 .25.43l7.2 4.16a.5.5 0 0 0 .5 0l7.2-4.16a.5.5 0 0 0 .25-.43v-3.94l3.6-2.08a.5.5 0 0 0 .25-.43V7.26a.5.5 0 0 0-.25-.43zM6.33 3.39l2.6 1.5-2.6 1.5-2.6-1.5 2.6-1.5zm3.1 16.71l-6.2-3.58V5.76l2.6 1.5v7.99c0 .18.1.34.25.43l3.35 1.93v2.49zm.5-3.36L6.83 14.95V7.26l2.6-1.5v8.28c0 .18.1.34.25.43l.25.14v2.13zm6.7-.22l-6.2 3.58v-2.49l3.35-1.93 2.85-1.65v2.49zm0-3.65l-3.1 1.79-2.6-1.5 3.1-1.79 2.6 1.5zm.9-6.63l2.6 1.5-2.6 1.5-2.6-1.5 2.6-1.5zm3.1 5.66l-2.6 1.5v-3l2.6-1.5v3z",
     "javascript": "M3 3h18v18H3V3zm16.525 13.707c-.131-.821-.666-1.511-2.252-2.155-.552-.259-1.165-.438-1.349-.854-.068-.248-.078-.382-.034-.529.113-.484.687-.629 1.137-.495.293.09.563.315.732.676.775-.507.775-.507 1.316-.844-.203-.314-.304-.451-.439-.586-.473-.528-1.103-.798-2.126-.775l-.528.067c-.507.124-.991.395-1.283.754-.855.968-.608 2.655.427 3.354 1.023.765 2.521.933 2.712 1.653.18.878-.652 1.159-1.475 1.058-.607-.136-.945-.439-1.316-1.002l-1.372.788c.157.359.337.517.607.832 1.305 1.316 4.568 1.249 5.153-.754.021-.067.18-.528.056-1.237l.034.049zm-6.737-5.434h-1.686c0 1.453-.007 2.898-.007 4.354 0 .924.047 1.772-.104 2.033-.247.517-.886.451-1.175.359-.297-.146-.448-.349-.623-.641-.047-.078-.082-.146-.095-.146l-1.368.844c.229.473.563.879.994 1.137.641.383 1.502.507 2.404.305.588-.17 1.095-.519 1.358-1.059.384-.697.302-1.553.299-2.509.008-1.541 0-3.083 0-4.635l.003-.042z",
     "typescript": "M3 3h18v18H3V3zm10.71 14.86c.5.98 1.51 1.73 3.09 1.73 1.6 0 2.8-.83 2.8-2.36 0-1.41-.81-2.04-2.25-2.66l-.42-.18c-.73-.31-1.04-.52-1.04-1.02 0-.41.31-.73.81-.73.48 0 .8.21 1.09.73l1.31-.87c-.55-.96-1.33-1.33-2.4-1.33-1.51 0-2.48.96-2.48 2.23 0 1.38.81 2.03 2.03 2.55l.42.18c.78.34 1.24.55 1.24 1.13 0 .48-.45.83-1.15.83-.83 0-1.31-.43-1.67-1.03l-1.38.8zM13 11.25H8v1.5h1.5V20h1.75v-7.25H13v-1.5z",
-    }
+}
 
 
 def draw_icon(name, x, y, size, fill):
@@ -236,22 +239,11 @@ def hero():
     s.css.append('''
 .up{opacity:0;animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.walk{animation:walk 2.4s cubic-bezier(.22,1,.36,1) forwards}
-@keyframes walk{
-  0%{opacity:0;transform:translateX(-760px) translateY(0) rotate(0deg)}
-  10%{opacity:1}
-  22%{transform:translateX(-590px) translateY(-10px) rotate(3deg)}
-  36%{transform:translateX(-430px) translateY(0) rotate(-3deg)}
-  52%{transform:translateX(-270px) translateY(-10px) rotate(3deg)}
-  68%{transform:translateX(-120px) translateY(0) rotate(-2.5deg)}
-  84%{transform:translateX(-40px) translateY(-7px) rotate(2deg)}
-  100%{opacity:1;transform:translateX(0) translateY(0) rotate(0deg)}
-}
 .float{animation:float 6s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .pulse{animation:pulse 2s ease-out infinite;transform-origin:center;transform-box:fill-box}
 @keyframes pulse{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
-''') 
+''')
 
     s.add('<g clip-path="url(#frame)">')
     s.add(f'<rect width="{W}" height="{H}" fill="{INK}"/>')
@@ -259,28 +251,32 @@ def hero():
     s.add(f'<rect width="{W}" height="{H}" fill="url(#gIndigo)"/>')
     s.add(f'<rect width="{W}" height="{H}" fill="url(#gOrange)"/>')
 
-    # Right-side halo + your personal photo (tools/images/me.png or me.jpg)
+    # Right-side halo + walking robot GIF (tools/images/robot_walk.gif) or fallback portrait
     s.add('<circle cx="1010" cy="330" r="260" fill="url(#gHalo)"/>')
+    walk_path = os.path.join(IMG_DIR, "robot_walk.gif")
     me_path = find_image("me")
-    if me_path:
+    if os.path.exists(walk_path):
+        with open(walk_path, "rb") as f:
+            walk_b64 = base64.b64encode(f.read()).decode("utf-8")
+        walk_uri = f"data:image/gif;base64,{walk_b64}"
+        s.add(
+            f'<image href="{walk_uri}" x="760" y="110" width="480" height="420" '
+            f'preserveAspectRatio="xMidYMid meet" mask="url(#photoMask)"/>'
+        )
+    elif me_path:
         is_alpha = me_path.lower().endswith((".png", ".webp"))
         if is_alpha:
             uri, (pw, ph) = img_uri(me_path, 450, fmt="PNG")
             img_x = 1235 - pw
             img_y = max(75, H - ph + 30)
-            s.add(
-                f'<g class="walk">'
-                f'<g class="float" style="animation-delay:2.4s">'
-                f'<image href="{uri}" x="{img_x}" y="{img_y}" width="{pw}" height="{ph}" mask="url(#photoMask)"/>'
-                f'</g></g>'
-            )
+            s.add(f'<image href="{uri}" x="{img_x}" y="{img_y}" width="{pw}" height="{ph}" mask="url(#photoMask)"/>')
         else:
             uri, _ = img_uri(me_path, 360, 410, fmt="JPEG", q=86)
             s.defs.append('<clipPath id="portraitClip"><rect x="850" y="118" width="360" height="410" rx="28"/></clipPath>')
             s.add(f'<image href="{uri}" x="850" y="118" width="360" height="410" clip-path="url(#portraitClip)" mask="url(#photoMask)"/>')
             s.add('<rect x="850" y="118" width="360" height="410" rx="28" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>')
 
-    # Floating skill chips around your photo
+    # Floating skill chips around the robot/photo
     chips = [
         ("Spring Boot", "spring", 770, 185, 0),
         ("React Native", "react", 1110, 145, 1.5),
@@ -310,7 +306,7 @@ def hero():
     s.text(56, 158, "FULL-STACK + ENTERPRISE ENGINEERING", 15, ORANGE, weight=600, mono=True, spacing=3)
     s.add('</g><g class="up" style="animation-delay:.25s">')
     s.text(52, 260, "Hi, I'm", 98, CREAM, weight=800, display=True, spacing=-3)
-    mx = 52 + text_width("Hi, I'm ", 98, spacing=-3)+ 14
+    mx = 52 + text_width("Hi, I'm ", 98, spacing=-3) + 14
     s.text(mx, 260, "Kishan", 98, "url(#gName)", weight=800, display=True, spacing=-3)
     s.add("</g>")
 
@@ -343,7 +339,8 @@ def hero():
         vv = ";".join(f"{v:.1f}" for v in vals)
         s.defs.append(
             f'<clipPath id="tw{i}"><rect x="{px:.1f}" y="290" height="44" width="0">'
-            f'<animate attributeName="width" values="{vv}" keyTimes="{kt}" calcMode="discrete" dur="{period}s" begin="{i * slot}s" repeatCount="indefinite"/></rect></clipPath>'
+            f'<animate attributeName="width" values="{vv}" keyTimes="{kt}" calcMode="discrete" '
+            f'dur="{period}s" begin="{i * slot}s" repeatCount="indefinite"/></rect></clipPath>'
         )
         s.add(f'<g clip-path="url(#tw{i})">')
         s.text(px, 322, ph, 31, ORANGE, weight=600)
@@ -352,7 +349,8 @@ def hero():
         s.add(
             f'<rect x="-20" y="296" width="3" height="34" fill="{ORANGE}" opacity="0">'
             f'<animate attributeName="x" values="{cx}" keyTimes="{kt}" calcMode="discrete" dur="{period}s" begin="{i * slot}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;{t_del / period:.4f};{t_del / period + 0.001:.4f};1" calcMode="discrete" dur="{period}s" begin="{i * slot}s" repeatCount="indefinite"/></rect>'
+            f'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;{t_del / period:.4f};{t_del / period + 0.001:.4f};1" '
+            f'calcMode="discrete" dur="{period}s" begin="{i * slot}s" repeatCount="indefinite"/></rect>'
         )
 
     # Intro
@@ -605,64 +603,77 @@ PRODUCTS = [
     (
         "liveena",
         "LIVEENA SUPER MART",
-        "Production grocery Point of Sale desktop app with keyboard-driven checkout and bill reopening.",
-        ["Electron", "React", "TypeScript"],
+        "Production grocery Point of Sale desktop app with keyboard-driven checkout, credit tracking, and thermal receipts.",
+        ["Electron", "React", "TypeScript", "MySQL"],
         "View on GitHub",
-        PINK,
+        "#10b981",
     ),
 ]
 
 SERVICES = [
-    ("backend", "Enterprise Java & APIs", "Scalable RESTful APIs and backend services built with Java, Spring Boot, Hibernate, and Jakarta EE.", ["java", "spring"]),
-    ("fullstack", "Full-stack web platforms", "End-to-end responsive web applications combining React frontends with Java or Laravel backends.", ["react", "code"]),
-    ("mobile", "Android & mobile apps", "Native Android applications and cross-platform mobile apps built with React Native and Firebase.", ["android", "mobile"]),
-    ("pos", "POS & desktop software", "High-speed retail billing, inventory management, and reporting software using Electron and Java.", ["desktop", "layers"]),
-    ("database", "Database engineering", "Normalized schemas, optimized SQL queries, and reliable persistence with MySQL, JPA, and Hibernate.", ["db", "server"]),
-    ("realtime", "Real-time & IoT systems", "WebSocket communication, GoF design patterns, and ESP32 microcontroller control interfaces.", ["bolt", "chip"]),
+    (
+        "Enterprise Backends",
+        "Scalable APIs, layered architectures, and transactional services using Java, Jakarta EE, and Spring Boot.",
+        ["java", "spring", "server"],
+        "Backend Architecture",
+    ),
+    (
+        "Full-Stack Web Apps",
+        "Responsive web platforms and dashboards built with React, TypeScript, Laravel, and relational databases.",
+        ["react", "laravel", "db"],
+        "Web Engineering",
+    ),
+    (
+        "Mobile & Desktop POS",
+        "Cross-platform mobile apps and desktop POS systems with real-time sync, receipts, and reliable local data.",
+        ["android", "desktop", "bolt"],
+        "Client Applications",
+    ),
 ]
 
 WORK = [
-    ("toko", "Toko Chat App", "REAL-TIME MOBILE"),
-    ("techmart", "TechMart Online", "JAKARTA EE"),
-    ("cbcbank", "CBC Banking System", "FINTECH DESKTOP"),
-    ("robotarm", "4-Motor Robotic Arm", "IOT & HARDWARE"),
+    ("work_pos", "Grocery POS Suite", "DESKTOP POS"),
+    ("work_carelink", "CareLink Pharmacy App", "MOBILE APP"),
+    ("work_bank", "CBC Banking System", "JAVA DESKTOP"),
 ]
 
-PILLS = [
-    ("linkedin", "LinkedIn", "linkedin"),
-    ("email", "Email", "mail"),
-    ("github", "GitHub", "github"),
-    ("facebook", "Facebook", "facebook"),
-    ("instagram", "Instagram", "instagram"),
+SOCIALS = [
+    ("GitHub", "github"),
+    ("LinkedIn", "linkedin"),
+    ("Email", "mail"),
+    ("Instagram", "instagram"),
+    ("Facebook", "facebook"),
 ]
 
 
 def main():
-    sizes = {}
-    sizes["hero.svg"] = save(hero(), "hero.svg")
-    sizes["cta.svg"] = save(cta(), "cta.svg")
-    for name, t in THEMES.items():
-        sizes[f"{name}/now"] = save(now_strip(t), name, "now.svg")
-        for key, label, title, note in [
-            ("01", "PRODUCTS", "Products & systems I've built", "Designed, built and shipped"),
-            ("02", "SERVICES", "What I can do for you", "Backend, web, mobile & desktop"),
-            ("03", "SELECTED WORK", "Selected engineering work", "Source code & case studies on GitHub"),
-            ("04", "STACK", "Tools I ship with", "Languages, frameworks & databases"),
-            ("05", "ACTIVITY", "Building in public", "Updated daily by GitHub Actions"),
-        ]:
-            sizes[f"{name}/s{key}"] = save(section(t, key, label, title, note), name, f"s{key}.svg")
-        for slug, nm, tag, chips, url, acc in PRODUCTS:
-            sizes[f"{name}/p-{slug}"] = save(product_card(t, slug, nm, tag, chips, url, acc), name, f"p-{slug}.svg")
-        for slug, title, desc, icons in SERVICES:
-            sizes[f"{name}/sv-{slug}"] = save(service_card(t, title, desc, icons, "GET IN TOUCH"), name, f"sv-{slug}.svg")
-        for slug, title, kind in WORK:
-            sizes[f"{name}/w-{slug}"] = save(work_card(t, slug, title, kind), name, f"w-{slug}.svg")
-        for slug, label, ic in PILLS:
-            sizes[f"{name}/l-{slug}"] = save(pill(t, label, ic), name, f"l-{slug}.svg")
-        sizes[f"{name}/stack"] = save(stack(t), name, "stack.svg")
-    total = sum(sizes.values())
-    print(f"Generated {len(sizes)} SVGs ({total / 1024:.1f} KB total) in assets/")
+    total = 0
+    total += save(hero(), "hero.svg")
+    total += save(cta(), "cta.svg")
 
+    for mode, t in THEMES.items():
+        total += save(section(t, "01", "FLAGSHIP SYSTEMS", "Featured Projects", "Selected builds"), mode, "sec_products.svg")
+        total += save(section(t, "02", "WHAT I BUILD", "Engineering Services", "End-to-end delivery"), mode, "sec_services.svg")
+        total += save(section(t, "03", "SELECTED WORK", "Recent Highlights", "Snapshots & builds"), mode, "sec_work.svg")
+        total += save(section(t, "04", "TOOLKIT", "Tech Stack", "Languages, frameworks & tools"), mode, "sec_stack.svg")
+        total += save(section(t, "05", "CONNECT", "Find Me Online", "Collaborations & opportunities"), mode, "sec_connect.svg")
+
+        total += save(now_strip(t), mode, "now.svg")
+        total += save(stack(t), mode, "stack.svg")
+
+        for slug, name, tagline, chips, url_label, accent in PRODUCTS:
+            total += save(product_card(t, slug, name, tagline, chips, url_label, accent), mode, f"prod_{slug}.svg")
+
+        for idx, (title, desc, icons, foot) in enumerate(SERVICES, start=1):
+            total += save(service_card(t, title, desc, icons, foot), mode, f"svc_{idx}.svg")
+
+        for slug, title, kind in WORK:
+            total += save(work_card(t, slug, title, kind), mode, f"{slug}.svg")
+
+        for label, ic in SOCIALS:
+            total += save(pill(t, label, ic), mode, f"pill_{label.lower()}.svg")
+
+    print(f"Generated {52} SVGs ({total / 1024:.1f} KB total) in assets/")
 
 
 if __name__ == "__main__":
