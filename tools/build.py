@@ -284,14 +284,14 @@ def hero():
 
     s.add('<g><rect x="928" y="44" width="304" height="40" rx="20" fill="#000" fill-opacity="0.38" stroke="#ffffff" stroke-opacity="0.16"/>')
     s.add('<circle cx="952" cy="64" r="5" fill="#25d366"/><circle class="pulse" cx="952" cy="64" r="5" fill="#25d366"/></g>')
-    s.text(968, 69, "Open for internships &amp; projects", 15, CREAM, weight=500)
+    s.text(968, 69, "Open for internships & projects", 15, CREAM, weight=500)
 
     # Headline
     s.add('<g class="up" style="animation-delay:.1s">')
     s.text(56, 158, "FULL-STACK + ENTERPRISE ENGINEERING", 15, ORANGE, weight=600, mono=True, spacing=3)
     s.add('</g><g class="up" style="animation-delay:.25s">')
     s.text(52, 260, "Hi, I'm", 98, CREAM, weight=800, display=True, spacing=-3)
-    mx = 52 + text_width("Hi, I'm ", 98, spacing=-3)
+    mx = 52 + text_width("Hi, I'm ", 98, spacing=-3)+ 14
     s.text(mx, 260, "Kishan", 98, "url(#gName)", weight=800, display=True, spacing=-3)
     s.add("</g>")
 
